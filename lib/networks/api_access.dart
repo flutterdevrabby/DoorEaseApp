@@ -1,0 +1,80 @@
+
+
+import 'package:rxdart/rxdart.dart';
+
+import '../features/edit_profile/data/edit_profile/rx.dart';
+import '../features/home/data/rx_get_recent/rx.dart';
+import '../features/home/model/measurement_response.dart';
+import '../features/measure/data/rx_get_saved_measure/rx.dart';
+import '../features/measure/data/rx_get_submitted_measure/rx.dart';
+import '../features/measurement_details/data/rx_delete_measurement/rx.dart';
+import '../features/measurement_details/data/rx_get_measurement_details/rx.dart';
+import '../features/measurement_details/data/rx_submit_measurement/rx.dart';
+import '../features/measurement_details/model/measurement_details_response.dart';
+import '../features/notification/data/rx_clear_notification/rx.dart';
+import '../features/notification/data/rx_get_notification/rx.dart';
+import '../features/notification/model/notification_response.dart';
+import '../features/privacy_policy/data/rx_get_policy/rx.dart';
+import '../features/profile/data/get_profile/rx.dart';
+import '../features/profile/model/profile_respose.dart';
+import '../features/profile/presentation/widget/change_password/data/rx_change_password/rx.dart';
+import '../features/settings/data/rx_get_settings/rx.dart';
+import '../features/settings/model/settings_response.dart';
+import '../features/start_measurment/data/rx_save_measurement/rx.dart';
+import '../features/start_measurment/model/save_measurement_response.dart';
+import '../features/terms_and_service/data/rx_get_terms/rx.dart';
+import '../features/terms_and_service/model/term_response.dart';
+
+ChangePasswordRx changePasswordRx =
+    ChangePasswordRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+
+
+
+UserProfileRx userProfileRxObj = UserProfileRx(
+    empty: ProfileResponse(), dataFetcher: BehaviorSubject<ProfileResponse>());
+
+UpdateProfileRx updateProfileRxObj =
+    UpdateProfileRx(empty: (), dataFetcher: BehaviorSubject<Map>());
+
+GetRecentMeasureRx getRecentMeasureRx = GetRecentMeasureRx(
+    empty: MeasurementResponse(),
+    dataFetcher: BehaviorSubject<MeasurementResponse>());
+
+GetSavedMeasureRx getSavedMeasureRx = GetSavedMeasureRx(
+    empty: MeasurementResponse(),
+    dataFetcher: BehaviorSubject<MeasurementResponse>());
+
+GetSubmittedMeasureRx getSubmittedMeasureRx = GetSubmittedMeasureRx(
+    empty: MeasurementResponse(),
+    dataFetcher: BehaviorSubject<MeasurementResponse>());
+
+GetMeasurementDetailsRx getMeasurementDetailsRx = GetMeasurementDetailsRx(
+    empty: MeasurementDetailsResponse(),
+    dataFetcher: BehaviorSubject<MeasurementDetailsResponse>());
+
+DeleteMeasurementRx deleteMeasurementRx =
+    DeleteMeasurementRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+
+GetTermRx getTermRx = GetTermRx(
+    empty: TermResponse(), dataFetcher: BehaviorSubject<TermResponse>());
+
+GetPolicyRx getPolicyRx = GetPolicyRx(
+    empty: TermResponse(), dataFetcher: BehaviorSubject<TermResponse>());
+
+GetNotificationRx getNotificationRx = GetNotificationRx(
+    empty: NotificationResponse(),
+    dataFetcher: BehaviorSubject<NotificationResponse>());
+
+ClearNotificationRx clearNotificationRx =
+    ClearNotificationRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+
+SaveMeasurementRx saveMeasurementRx = SaveMeasurementRx(
+    empty: SaveMeasurementResponse(),
+    dataFetcher: BehaviorSubject<SaveMeasurementResponse>());
+
+SubmitMeasurementRx submitMeasurementRx =
+    SubmitMeasurementRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+
+GetSettingsRx getSettingsRx = GetSettingsRx(
+    empty: SettingsResponse(),
+    dataFetcher: BehaviorSubject<SettingsResponse>());
