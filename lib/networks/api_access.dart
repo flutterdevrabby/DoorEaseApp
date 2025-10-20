@@ -1,7 +1,7 @@
-
-
+import 'package:door_manage_app/features/auth/sign_in/data/model/sign_in_response_mode.dart';
 import 'package:rxdart/rxdart.dart';
 
+import '../features/auth/sign_in/data/rx_post_signin/rx.dart';
 import '../features/edit_profile/data/edit_profile/rx.dart';
 import '../features/home/data/rx_get_recent/rx.dart';
 import '../features/home/model/measurement_response.dart';
@@ -25,56 +25,88 @@ import '../features/start_measurment/model/save_measurement_response.dart';
 import '../features/terms_and_service/data/rx_get_terms/rx.dart';
 import '../features/terms_and_service/model/term_response.dart';
 
-ChangePasswordRx changePasswordRx =
-    ChangePasswordRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+SignInRx signInRx = SignInRx(
+  empty: SignInResponseModel(),
+  dataFetcher: BehaviorSubject<SignInResponseModel>(),
+);
 
 
+
+
+
+
+
+ChangePasswordRx changePasswordRx = ChangePasswordRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
 
 UserProfileRx userProfileRxObj = UserProfileRx(
-    empty: ProfileResponse(), dataFetcher: BehaviorSubject<ProfileResponse>());
+  empty: ProfileResponse(),
+  dataFetcher: BehaviorSubject<ProfileResponse>(),
+);
 
-UpdateProfileRx updateProfileRxObj =
-    UpdateProfileRx(empty: (), dataFetcher: BehaviorSubject<Map>());
+UpdateProfileRx updateProfileRxObj = UpdateProfileRx(
+  empty: (),
+  dataFetcher: BehaviorSubject<Map>(),
+);
 
 GetRecentMeasureRx getRecentMeasureRx = GetRecentMeasureRx(
-    empty: MeasurementResponse(),
-    dataFetcher: BehaviorSubject<MeasurementResponse>());
+  empty: MeasurementResponse(),
+  dataFetcher: BehaviorSubject<MeasurementResponse>(),
+);
 
 GetSavedMeasureRx getSavedMeasureRx = GetSavedMeasureRx(
-    empty: MeasurementResponse(),
-    dataFetcher: BehaviorSubject<MeasurementResponse>());
+  empty: MeasurementResponse(),
+  dataFetcher: BehaviorSubject<MeasurementResponse>(),
+);
 
 GetSubmittedMeasureRx getSubmittedMeasureRx = GetSubmittedMeasureRx(
-    empty: MeasurementResponse(),
-    dataFetcher: BehaviorSubject<MeasurementResponse>());
+  empty: MeasurementResponse(),
+  dataFetcher: BehaviorSubject<MeasurementResponse>(),
+);
 
 GetMeasurementDetailsRx getMeasurementDetailsRx = GetMeasurementDetailsRx(
-    empty: MeasurementDetailsResponse(),
-    dataFetcher: BehaviorSubject<MeasurementDetailsResponse>());
+  empty: MeasurementDetailsResponse(),
+  dataFetcher: BehaviorSubject<MeasurementDetailsResponse>(),
+);
 
-DeleteMeasurementRx deleteMeasurementRx =
-    DeleteMeasurementRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+DeleteMeasurementRx deleteMeasurementRx = DeleteMeasurementRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
 
 GetTermRx getTermRx = GetTermRx(
-    empty: TermResponse(), dataFetcher: BehaviorSubject<TermResponse>());
+  empty: TermResponse(),
+  dataFetcher: BehaviorSubject<TermResponse>(),
+);
 
 GetPolicyRx getPolicyRx = GetPolicyRx(
-    empty: TermResponse(), dataFetcher: BehaviorSubject<TermResponse>());
+  empty: TermResponse(),
+  dataFetcher: BehaviorSubject<TermResponse>(),
+);
 
 GetNotificationRx getNotificationRx = GetNotificationRx(
-    empty: NotificationResponse(),
-    dataFetcher: BehaviorSubject<NotificationResponse>());
+  empty: NotificationResponse(),
+  dataFetcher: BehaviorSubject<NotificationResponse>(),
+);
 
-ClearNotificationRx clearNotificationRx =
-    ClearNotificationRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+ClearNotificationRx clearNotificationRx = ClearNotificationRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
 
 SaveMeasurementRx saveMeasurementRx = SaveMeasurementRx(
-    empty: SaveMeasurementResponse(),
-    dataFetcher: BehaviorSubject<SaveMeasurementResponse>());
+  empty: SaveMeasurementResponse(),
+  dataFetcher: BehaviorSubject<SaveMeasurementResponse>(),
+);
 
-SubmitMeasurementRx submitMeasurementRx =
-    SubmitMeasurementRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+SubmitMeasurementRx submitMeasurementRx = SubmitMeasurementRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
 
 GetSettingsRx getSettingsRx = GetSettingsRx(
-    empty: SettingsResponse(),
-    dataFetcher: BehaviorSubject<SettingsResponse>());
+  empty: SettingsResponse(),
+  dataFetcher: BehaviorSubject<SettingsResponse>(),
+);

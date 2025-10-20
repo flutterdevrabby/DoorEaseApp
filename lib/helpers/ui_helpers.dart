@@ -43,7 +43,7 @@ final class UIHelper {
   static Widget verticalSpace(double height) => SizedBox(height: height);
 
   static double safePadding() =>
-      MediaQuery.of(NavigationService.context).padding.top;
+      MediaQuery.of(NavigationService.context!).padding.top;
 
 //   static Widget customDivider({required double? width}) => Container(
 //         height: .6.h,

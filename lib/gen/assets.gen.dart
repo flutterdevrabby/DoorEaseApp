@@ -54,8 +54,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/edit_icon.svg
   String get editIcon => 'assets/icons/edit_icon.svg';
 
+  /// File path: assets/icons/email.png
+  AssetGenImage get email => const AssetGenImage('assets/icons/email.png');
+
   /// File path: assets/icons/email_icon.svg
   String get emailIcon => 'assets/icons/email_icon.svg';
+
+  /// File path: assets/icons/eye_off.svg
+  String get eyeOff => 'assets/icons/eye_off.svg';
+
+  /// File path: assets/icons/eye_on.svg
+  String get eyeOn => 'assets/icons/eye_on.svg';
 
   /// File path: assets/icons/home_arrow.svg
   String get homeArrow => 'assets/icons/home_arrow.svg';
@@ -75,8 +84,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/location.svg
   String get location => 'assets/icons/location.svg';
 
+  /// File path: assets/icons/lock copy.svg
+  String get lockCopy => 'assets/icons/lock copy.svg';
+
   /// File path: assets/icons/lock.svg
   String get lock => 'assets/icons/lock.svg';
+
+  /// File path: assets/icons/lock2.png
+  AssetGenImage get lock2 => const AssetGenImage('assets/icons/lock2.png');
 
   /// File path: assets/icons/logout.svg
   String get logout => 'assets/icons/logout.svg';
@@ -89,6 +104,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/measure_icon.svg
   String get measureIcon => 'assets/icons/measure_icon.svg';
+
+  /// File path: assets/icons/name.png
+  AssetGenImage get name => const AssetGenImage('assets/icons/name.png');
 
   /// File path: assets/icons/notification.svg
   String get notification => 'assets/icons/notification.svg';
@@ -139,7 +157,7 @@ class $AssetsIconsGen {
   String get windrowIcon => 'assets/icons/windrow_icon.svg';
 
   /// List of all assets
-  List<String> get values => [
+  List<dynamic> get values => [
     add1,
     addMeasureIcon,
     arrow,
@@ -154,18 +172,24 @@ class $AssetsIconsGen {
     door,
     doorMeasureIcon,
     editIcon,
+    email,
     emailIcon,
+    eyeOff,
+    eyeOn,
     homeArrow,
     homeBold,
     homeFill,
     info,
     infoIcon3,
     location,
+    lockCopy,
     lock,
+    lock2,
     logout,
     measureBold,
     measureFill,
     measureIcon,
+    name,
     notification,
     pdf,
     pdfIcon,

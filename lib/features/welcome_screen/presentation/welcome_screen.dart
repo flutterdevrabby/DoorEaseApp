@@ -83,7 +83,7 @@ class _WellComeScreenState extends State<WellComeScreen> {
           CustomButton(
             onTap: () {
               NavigationService.navigateToReplacementUntil(
-                Routes.createAccountScreen,
+                Routes.signUpScreen,
               );
             },
             btnName: "Create Account",
@@ -95,7 +95,7 @@ class _WellComeScreenState extends State<WellComeScreen> {
             status: false,
             onTap: () {
               NavigationService.navigateToReplacementUntil(
-                Routes.loginScreen,
+                Routes.signInScreen,
               );
             },
             btnName: "Login Your Account",

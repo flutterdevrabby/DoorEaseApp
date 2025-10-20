@@ -94,7 +94,7 @@ final class SaveMeasurementRx extends RxResponseInt<SaveMeasurementResponse> {
       if (error.response!.statusCode == 401) {
         totalDataClean();
         appData.write(kKeyIsLoggedIn, false);
-        NavigationService.navigateToReplacementUntil(Routes.loginScreen);
+       // NavigationService.navigateToReplacementUntil(Routes.loginScreen);
         ToastUtil.showShortToast("Unauthorized");
       } else {
         ToastUtil.showShortToast("Unknown error occured");

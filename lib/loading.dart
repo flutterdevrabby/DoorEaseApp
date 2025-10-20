@@ -1,9 +1,9 @@
 import 'dart:developer';
 
+import 'package:door_manage_app/features/auth/sign_in/presentation/sign_in_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'constants/app_constants.dart';
-import 'features/auth/login/presentation/login_screen.dart';
 import 'features/onboarding/presentation/onboarding_screen.dart';
 import 'helpers/di.dart';
 import 'helpers/helpers_method.dart';
@@ -29,7 +29,7 @@ class _LoadingState extends State<Loading> {
 
   bool _isLoading = true;
 
-  loadInitialData() async {
+  Future<void> loadInitialData() async {
     await setInitValue();
     getTermRx.getTerm();
     getPolicyRx.getPolicy();
@@ -55,7 +55,7 @@ class _LoadingState extends State<Loading> {
           ? OnboardingScreen()
           : appData.read(kKeyIsLoggedIn)
               ? NavigationBarScreen()
-              : LoginScreen();
+              : SignInScreen();
     }
   }
 }

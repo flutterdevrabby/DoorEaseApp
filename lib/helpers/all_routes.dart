@@ -2,11 +2,11 @@
 
 import 'dart:io';
 import 'package:door_manage_app/features/auth/forget_password/presentation/forget_password_screen.dart';
+import 'package:door_manage_app/features/auth/sign_up/presentation/sign_up_screen.dart';
 import 'package:flutter/cupertino.dart';
 import '../features/auth/congratulations_screen/presentation/congratulation_screen.dart';
-import '../features/auth/create_account/presentation/create_account_screen.dart';
 import '../features/auth/email_verify/presentation/email_verify.dart';
-import '../features/auth/login/presentation/login_screen.dart';
+import '../features/auth/sign_in/presentation/sign_in_screen.dart';
 import '../features/auth/otp_verify/presentation/otp_verify_screen.dart';
 import '../features/auth/reset_password/presentation/reset_password_screen.dart';
 import '../features/contact_us/presentation/contact_us_screen.dart';
@@ -39,12 +39,12 @@ final class Routes {
 
   static const String navigationScreen = '/NavigationScreen';
   static const String userTypeRoute = '/userTypeRoute';
-  static const String loginScreen = '/login_screen';
+  static const String signInScreen = '/signInScreen';
   static const String forgetPassword = '/forget_password_screen';
   static const String otpverifyScreen = '/otp_verify_screen';
   static const String resetPasswordScreen = '/reset_password_screen';
   static const String wellComeScreen = '/well_come_screen';
-  static const String createAccountScreen = '/create_account_screen';
+  static const String signUpScreen = '/signUpScreen';
   static const String emailVerifyScreen = '/email_verify_screen';
   static const String congratulationsScreen = '/congratulations_screen';
   static const String navigationBarScreen = '/navigation_Bar_screen';
@@ -88,13 +88,13 @@ final class RouteGenerator {
                 builder: (context) => const ForgetPasswordScreen(),
               );
 
-      case Routes.loginScreen:
+      case Routes.signInScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-                widget: const LoginScreen(),
+                widget: const SignInScreen(),
                 settings: settings,
               )
-            : CupertinoPageRoute(builder: (context) => const LoginScreen());
+            : CupertinoPageRoute(builder: (context) => const SignInScreen());
 
       case Routes.otpverifyScreen:
         final args = settings.arguments as Map<String, dynamic>;
@@ -131,14 +131,14 @@ final class RouteGenerator {
                 settings: settings,
               )
             : CupertinoPageRoute(builder: (context) => const WellComeScreen());
-      case Routes.createAccountScreen:
+      case Routes.signUpScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-                widget: const CreateAccountScreen(),
+                widget: const SignUpScreen(),
                 settings: settings,
               )
             : CupertinoPageRoute(
-                builder: (context) => const CreateAccountScreen(),
+                builder: (context) => const SignUpScreen(),
               );
       case Routes.emailVerifyScreen:
         final args = settings.arguments as Map<String, dynamic>;

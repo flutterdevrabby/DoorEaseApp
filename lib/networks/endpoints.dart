@@ -2,7 +2,7 @@
 
 // const String url = String.fromEnvironment("BASE_URL");
 // const String url = "http://192.168.40.77:8000";
-const String url = "https://a-door-able.com";
+const String url = "http://127.0.0.1:8000";
 
 final class NetworkConstants {
   NetworkConstants._();
@@ -19,7 +19,7 @@ final class NetworkConstants {
 final class EndPoints {
   EndPoints._();
   static String signUp() => "/api/register";
-  static String login() => "/api/login";
+  static String signin() => "/signin";
   static String logout() => "/api/logout";
   static String changePassword() => "/api/update-password";
   static String verifyOtp() => "/api/register-otp-verify";

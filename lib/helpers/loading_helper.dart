@@ -6,7 +6,7 @@ extension Loader on Future {
   Future<dynamic> waitingForSucess() async {
     showDialog(
       barrierDismissible: false,
-      context: NavigationService.context,
+      context: NavigationService.context!,
       builder: (context) => const Center(child: CircularProgressIndicator()),
     );
 

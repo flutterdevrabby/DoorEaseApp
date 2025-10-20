@@ -1,35 +1,41 @@
-import 'package:door_manage_app/gen/colors.gen.dart' show AppColors;
+import 'package:door_manage_app/common_widget/custom_field.dart';
+import 'package:door_manage_app/gen/colors.gen.dart';
+import 'package:door_manage_app/helpers/loading_helper.dart';
+import 'package:door_manage_app/networks/api_access.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 import '../../../../common_widget/custom_button.dart';
 import '../../../../common_widget/custom_form_field.dart';
 import '../../../../constants/text_font_style.dart';
+import '../../../../constants/validation.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
+import '../../../../helpers/toast.dart';
 import '../../../../helpers/ui_helpers.dart';
+import '../../../../provider/sign_in_provider.dart';
 
-
-class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+class SignInScreen extends StatefulWidget {
+  const SignInScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  State<SignInScreen> createState() => _SignInScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
-  final _emailCrontroller = TextEditingController();
-  final _passwordCrontroller = TextEditingController();
+class _SignInScreenState extends State<SignInScreen> {
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
     super.dispose();
-    _emailCrontroller.dispose();
-    _passwordCrontroller.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
   }
 
   @override
@@ -59,58 +65,74 @@ class _LoginScreenState extends State<LoginScreen> {
                   padding: EdgeInsets.symmetric(horizontal: 30.w),
                   child: Text(
                     "Access your measurements anytime, anywhere with ease",
-                    style: TextFontStyle.headline14w400c414042Poppins
-                        .copyWith(color: AppColors.c797878),
+                    style: TextFontStyle.headline14w400c414042Poppins.copyWith(
+                      color: AppColors.c797878,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ),
                 UIHelper.verticalSpace(30.h),
+                // Email Field
                 CustomFormField(
-                  controller: _emailCrontroller,
+                  controller: _emailController,
                   hintText: "Email",
-                  inputType: TextInputType.emailAddress,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Type your email";
-                    } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                        .hasMatch(value)) {
-                      return "Enter a valid email";
-                    }
-                    return null;
-                  },
+                  validator: emailValidation,
+                  textInputAction: TextInputAction.next,
+                  //  prefixIcon: Assets.icons.email.path,
                 ),
                 UIHelper.verticalSpace(16.h),
-                CustomFormField(
-                  controller: _passwordCrontroller,
-                  hintText: "Password Here",
-                  isObsecure: true,
-                  isPass: true,
-                  textInputAction: TextInputAction.done,
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return "Type your password";
-                    } else if (value.length < 8) {
-                      return "Minimum password length is 8";
-                    }
-                    return null;
+                // Password Filed
+                Consumer<SignInProvider>(
+                  builder: (context, provider, child) {
+                    return CustomTextField(
+                      obscureText: !provider.passwordVisible,
+                      keyboardType: TextInputType.visiblePassword,
+                      prefixIcon: Assets.icons.lock2.path,
+                      suffixIcon: IconButton(
+                        onPressed: provider.togglePasswordVisibility,
+                        icon: SvgPicture.asset(
+                          provider.passwordVisible
+                              ? Assets.icons.eyeOn
+                              : Assets.icons.eyeOff,
+                          width: 20.w,
+                          height: 20.h,
+                          fit: BoxFit.none,
+                          colorFilter: ColorFilter.mode(
+                            Colors.black45,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                      textInputAction: TextInputAction.done,
+                      controller: _passwordController,
+                      hintText: "Password",
+                      validator: passwordValidation,
+                    );
                   },
                 ),
                 UIHelper.verticalSpace(30.h),
                 CustomButton(
-                  onTap: () {
-                    /* if (_formKey.currentState!.validate()) {
-                      loginRx
-                          .login(
-                              email: _emailCrontroller.text.trim(),
-                              password: _passwordCrontroller.text.trim())
+                  onTap: () async {
+                    if (_formKey.currentState!.validate()) {
+                      signInRx
+                          .signInRx(
+                            email: _emailController.text.trim().toString(),
+
+                            password: _passwordController.text
+                                .trim()
+                                .toString(),
+                          )
                           .waitingForSucess()
                           .then((success) {
-                        if (success) {
-                          NavigationService.navigateTo(
-                              Routes.navigationBarScreen);
-                        }
-                      });
-                    } */
+                            if (success) {
+                              NavigationService.navigateToReplacement(
+                                Routes.navigationBarScreen,
+                              );
+
+                              ToastUtil.showShortToast("Success");
+                            }
+                          });
+                    }
                   },
                   btnName: "Login",
                   textStaus: false,
@@ -128,15 +150,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
                               NavigationService.navigateTo(
-                                  Routes.forgetPassword);
+                                Routes.forgetPassword,
+                              );
                             },
                           text: "Reset It",
                           style: TextFontStyle.headline14w400c414042Poppins
                               .copyWith(
-                            color: AppColors.cFF9600,
-                            decoration: TextDecoration.underline,
-                          ),
-                        )
+                                color: AppColors.cFF9600,
+                                decoration: TextDecoration.underline,
+                              ),
+                        ),
                       ],
                     ),
                   ),
@@ -153,20 +176,20 @@ class _LoginScreenState extends State<LoginScreen> {
                         TextSpan(
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                              NavigationService.navigateTo(
-                                  Routes.createAccountScreen);
+                              NavigationService.navigateTo(Routes.signUpScreen);
                             },
                           text: "Create Account",
                           style: TextFontStyle.headline14w500c61BBFFPoppins
                               .copyWith(
-                                  color: AppColors.c61BBFF,
-                                  decoration: TextDecoration.underline),
-                        )
+                                color: AppColors.c61BBFF,
+                                decoration: TextDecoration.underline,
+                              ),
+                        ),
                       ],
                     ),
                   ),
                 ),
-                UIHelper.verticalSpace(20.h)
+                UIHelper.verticalSpace(20.h),
               ],
             ),
           ),

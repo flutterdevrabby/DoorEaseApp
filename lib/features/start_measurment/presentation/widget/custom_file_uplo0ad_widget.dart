@@ -2,7 +2,6 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-
 import '../../../../constants/text_font_style.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../gen/colors.gen.dart';
@@ -23,12 +22,12 @@ class CustomFileUploadWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: DottedBorder(
-        radius: Radius.circular(8.r),
-        borderType: BorderType.RRect,
-        // stackFit: StackFit.expand,
-        dashPattern: [8, 8, 8, 8],
-        color: AppColors.cE0E0E0,
-        strokeWidth: 2,
+        // radius: Radius.circular(8.r),
+        // borderType: BorderType.RRect,
+        // // stackFit: StackFit.expand,
+        // dashPattern: [8, 8, 8, 8],
+        // color: AppColors.cE0E0E0,
+        // strokeWidth: 2,
         child: Container(
           alignment: Alignment.center,
           width: double.infinity,
