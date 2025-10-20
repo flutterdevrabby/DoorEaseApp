@@ -31,8 +31,8 @@ class _LoadingState extends State<Loading> {
 
   Future<void> loadInitialData() async {
     await setInitValue();
-    getTermRx.getTerm();
-    getPolicyRx.getPolicy();
+  //  getTermRx.getTerm();
+    //getPolicyRx.getPolicy();
 
     bool data = appData.read(kKeyIsLoggedIn) ?? false;
     // log("Decice ID======> ${appData.read(kKeyDeviceID)}");

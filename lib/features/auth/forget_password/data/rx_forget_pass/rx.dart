@@ -6,21 +6,19 @@ import 'package:rxdart/rxdart.dart';
 
 import '../../../../../helpers/toast.dart';
 import '../../../../../networks/rx_base.dart';
+import '../model/forget_password_response_model.dart';
 import 'api.dart';
 
-final class ForgetPassRx extends RxResponseInt<Map> {
-  final api = ForgetPassApi.instance;
-  ValueStream get getFileData => dataFetcher.stream;
+final class ForgetPasswordRx extends RxResponseInt<ForgetPasswordResponseModel> {
+  final api = ForgetPasswordApi.instance;
+  ValueStream<ForgetPasswordResponseModel>  get getFileData => dataFetcher.stream;
 
-  ForgetPassRx({required super.empty, required super.dataFetcher});
+  ForgetPasswordRx({required super.empty, required super.dataFetcher});
 
-  Future<bool> forgetPass({required String email}) async {
+  Future<bool> forgetPasswordRx({required String email}) async {
     try {
-      final data = await api.forgetPass(
-        email: email,
-      );
+      ForgetPasswordResponseModel data = await api.forgetPasswordApi(email: email);
       handleSuccessWithReturn(data);
-      log("Data ====> $data");
       return true;
     } catch (e) {
       return handleErrorWithReturn(e);

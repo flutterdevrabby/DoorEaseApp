@@ -18,13 +18,20 @@ final class NetworkConstants {
 
 final class EndPoints {
   EndPoints._();
-  static String signUp() => "/api/register";
+  static String signUp() => "/signup";
   static String signin() => "/signin";
+  static String signUpOtpverify() => "/verify-otp";
+   static String signUpResendOtpverify() => "/resend-otp";
+   static String resetPassword() => "/reset-password";
+     static String forgetPassword() => "/forget-password";
+     static String forgetOtpVerify() => "/verify-reset-otp";
+
+
   static String logout() => "/api/logout";
   static String changePassword() => "/api/update-password";
   static String verifyOtp() => "/api/register-otp-verify";
   // Forget Pass
-  static String forgetPass() => "/api/forgot-password";
+
   static String verifyForgetPass() => "/api/verify-otp";
   static String resetPass() => "/api/reset-password";
   static String sendOtp() => "/api/password/request-otp";

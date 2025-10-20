@@ -6,9 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../../../../constants/app_constants.dart';
-import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/di.dart';
-import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/toast.dart';
 import '../../../../networks/rx_base.dart';
 import '../../../../networks/stream_cleaner.dart';

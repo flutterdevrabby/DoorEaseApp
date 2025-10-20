@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'package:dio/dio.dart';
-import 'package:door_manage_app/networks/stream_cleaner.dart';
 import 'package:rxdart/rxdart.dart';
 import '../../../../../helpers/toast.dart';
 import '../../../../../networks/rx_base.dart';
@@ -30,9 +29,6 @@ final class SignInRx extends RxResponseInt<SignInResponseModel> {
   handleErrorWithReturn(dynamic error) {
     if (error is DioException) {
       if (error.response!.statusCode == 400) {
-        ToastUtil.showShortToast(error.response!.data["message"]);
-      } else if (error.response!.statusCode == 401) {
-        totalDataClean();
         ToastUtil.showShortToast(error.response!.data["message"]);
       } else {
         ToastUtil.showShortToast(error.response!.data["message"]);

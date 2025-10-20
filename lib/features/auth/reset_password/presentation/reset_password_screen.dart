@@ -1,3 +1,5 @@
+import 'package:door_manage_app/helpers/loading_helper.dart';
+import 'package:door_manage_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -6,17 +8,15 @@ import '../../../../common_widget/custom_form_field.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../gen/colors.gen.dart';
+import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
+import '../../../../helpers/toast.dart';
 import '../../../../helpers/ui_helpers.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final String email;
-  final String token;
-  const ResetPasswordScreen({
-    super.key,
-    required this.email,
-    required this.token,
-  });
+
+  const ResetPasswordScreen({super.key, required this.email});
 
   @override
   State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
@@ -79,7 +79,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               UIHelper.verticalSpace(30.h),
               CustomFormField(
                 controller: _newPasswordController,
-                inputType: TextInputType.number,
+                inputType: TextInputType.text,
                 hintText: "New Password",
                 textInputAction: TextInputAction.next,
                 isPass: true,
@@ -96,7 +96,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               UIHelper.verticalSpace(16.h),
               CustomFormField(
                 controller: _confirmPasswordController,
-                inputType: TextInputType.number,
+                inputType: TextInputType.text,
                 hintText: "Confirm Password",
                 textInputAction: TextInputAction.done,
                 isPass: true,
@@ -114,22 +114,24 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               CustomButton(
                 onTap: () {
                   if (_formKey.currentState!.validate()) {
-                    /*  resetPasswordRx
-                          .resetPassword(
-                            email: widget.email,
-                            token: widget.token,
-                            password: _newPasswordController.text.trim(),
-                            confPass: _confirmPasswordController.text.trim(),
-                          )
-                          .waitingForSucess()
-                          .then((success) {
-                        if (success) {
-                          ToastUtil.showLongToast(
-                            "Password reset successfully.",
-                          );
-                          NavigationService.navigateTo(Routes.loginScreen);
-                        }
-                      }); */
+                    resetPasswordRx
+                        .resetPasswordRx(
+                          email: widget.email,
+                          newPassword: _confirmPasswordController.text
+                              .trim()
+                              .toString(),
+                        )
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            ToastUtil.showLongToast(
+                              "Password reset successfully.",
+                            );
+                            NavigationService.navigateToReplacement(
+                              Routes.signInScreen,
+                            );
+                          }
+                        });
                   }
                 },
                 btnName: "Confirm",

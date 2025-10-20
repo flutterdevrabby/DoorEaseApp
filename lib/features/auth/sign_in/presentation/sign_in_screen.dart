@@ -125,9 +125,9 @@ class _SignInScreenState extends State<SignInScreen> {
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
-                              NavigationService.navigateToReplacement(
-                                Routes.navigationBarScreen,
-                              );
+                              // NavigationService.navigateToReplacement(
+                              //   Routes.navigationBarScreen,
+                              // );
 
                               ToastUtil.showShortToast("Success");
                             }

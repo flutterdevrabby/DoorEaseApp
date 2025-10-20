@@ -6,6 +6,7 @@ import 'package:door_manage_app/features/auth/sign_up/presentation/sign_up_scree
 import 'package:flutter/cupertino.dart';
 import '../features/auth/congratulations_screen/presentation/congratulation_screen.dart';
 import '../features/auth/email_verify/presentation/email_verify.dart';
+import '../features/auth/forget_password_otp_verify/presentation/forget_password_otp_verify_screen.dart';
 import '../features/auth/sign_in/presentation/sign_in_screen.dart';
 import '../features/auth/otp_verify/presentation/otp_verify_screen.dart';
 import '../features/auth/reset_password/presentation/reset_password_screen.dart';
@@ -69,6 +70,9 @@ final class Routes {
   static const String step7 = '/Step7_screen';
   static const String step8 = '/Step8_screen';
   static const String singleRabbetStepScreen = '/single_rabbet_step_screen';
+
+  static const String forgetPasswordOtpVerifyScreen =
+      '/forgetPasswordOtpVerifyScreen';
 }
 
 final class RouteGenerator {
@@ -78,6 +82,18 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.forgetPasswordOtpVerifyScreen:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+                widget: ForgetPasswordOtpVerifyScreen(email: args["email"]),
+                settings: settings,
+              )
+            : CupertinoPageRoute(
+                builder: (context) =>
+                    ForgetPasswordOtpVerifyScreen(email: args["email"]),
+              );
+
       case Routes.forgetPassword:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
@@ -108,20 +124,15 @@ final class RouteGenerator {
               );
 
       case Routes.resetPasswordScreen:
-        final args = settings.arguments as Map?;
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-                widget: ResetPasswordScreen(
-                  email: args?['email'],
-                  token: args?['token'],
-                ),
+                widget: ResetPasswordScreen(email: args['email']),
                 settings: settings,
               )
             : CupertinoPageRoute(
-                builder: (context) => ResetPasswordScreen(
-                  email: args?['email'],
-                  token: args?['token'],
-                ),
+                builder: (context) =>
+                    ResetPasswordScreen(email: args['email']),
               );
 
       case Routes.wellComeScreen:
@@ -137,9 +148,7 @@ final class RouteGenerator {
                 widget: const SignUpScreen(),
                 settings: settings,
               )
-            : CupertinoPageRoute(
-                builder: (context) => const SignUpScreen(),
-              );
+            : CupertinoPageRoute(builder: (context) => const SignUpScreen());
       case Routes.emailVerifyScreen:
         final args = settings.arguments as Map<String, dynamic>;
         return Platform.isAndroid

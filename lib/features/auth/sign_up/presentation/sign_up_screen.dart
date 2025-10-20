@@ -14,6 +14,7 @@ import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/ui_helpers.dart';
+import '../../../../networks/api_access.dart';
 import '../../../../provider/sign_up_provider.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -158,7 +159,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                 UIHelper.verticalSpace(40.h),
                 CustomButton(
-                  onTap: () {},
+                  onTap: () {
+                    if (_formKey.currentState!.validate()) {
+                      signupRx
+                          .signUpRx(
+                            name: _nameController.text.trim().toString(),
+                            email: _emailController.text.trim().toString(),
+                            password: _passwordController.text
+                                .trim()
+                                .toString(),
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              ToastUtil.showLongToast(
+                                "OTP sent to email, please verify to complete registration",
+                              );
+                              NavigationService.navigateToWithArgs(
+                                Routes.otpverifyScreen,
+                                {
+                                  "email": _emailController.text
+                                      .trim()
+                                      .toString(),
+                                },
+                              );
+                            }
+                          });
+                    }
+                  },
                   //    onTap: _signUp,
                   btnName: "Create Account",
                   textStaus: false,

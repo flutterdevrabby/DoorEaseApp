@@ -1,3 +1,7 @@
+import 'package:door_manage_app/helpers/all_routes.dart';
+import 'package:door_manage_app/helpers/loading_helper.dart';
+import 'package:door_manage_app/helpers/navigation_service.dart';
+import 'package:door_manage_app/helpers/toast.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,7 +13,7 @@ import '../../../../constants/text_font_style.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/ui_helpers.dart';
-
+import '../../../../networks/api_access.dart';
 
 class OtpVerifyScreen extends StatefulWidget {
   final String email;
@@ -40,11 +44,9 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
           child: Column(
             children: [
               UIHelper.verticalSpace(28.h),
+              Align(alignment: Alignment.topLeft, child: BackButton()),
               Center(
-                child: Image.asset(
-                  Assets.images.globalImg.path,
-                  height: 140.h,
-                ),
+                child: Image.asset(Assets.images.globalImg.path, height: 140.h),
               ),
               UIHelper.verticalSpace(24.h),
               Text(
@@ -56,8 +58,9 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
                 child: Text(
                   "To ensure the safety and reliability of our community, please enter the 4-digit OTP sent to ${widget.email}.",
-                  style: TextFontStyle.headline14w400c414042Poppins
-                      .copyWith(color: AppColors.c797878),
+                  style: TextFontStyle.headline14w400c414042Poppins.copyWith(
+                    color: AppColors.c797878,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -144,23 +147,19 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
               CustomButton(
                 onTap: () {
                   if (_formKey.currentState!.validate()) {
-                   /*  verifyForgetPassRx
-                        .verifyForgetPass(
+                    signUpOtpVerifiedRx
+                        .signUpOtpVerifiedRx(
                           email: widget.email,
-                          otp: _otpController.text.trim(),
+                          otp: _otpController.text.trim().toString(),
                         )
                         .waitingForSucess()
                         .then((success) {
-                      if (success) {
-                        NavigationService.navigateToWithArgs(
-                          Routes.resetPasswordScreen,
-                          {
-                            'email': widget.email,
-                            'token': verifyForgetPassRx.resendToken,
-                          },
-                        );
-                      }
-                    }); */
+                          if (success) {
+                            NavigationService.navigateToReplacement(
+                              Routes.congratulationsScreen,
+                            );
+                          }
+                        });
                   }
                 },
                 btnName: "Verify",
@@ -172,26 +171,36 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   textAlign: TextAlign.center,
                   text: TextSpan(
                     text: "Don’t have a code?",
-                    style: TextFontStyle.headline14w600c141414Poppins
-                        .copyWith(color: AppColors.c141414),
+                    style: TextFontStyle.headline14w600c141414Poppins.copyWith(
+                      color: AppColors.c141414,
+                    ),
                     children: [
                       TextSpan(
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
-                            // NavigationService.navigateTo(
-                            //     Routes.signupRoute);
+                            signUpResendOtpVerifiedRx
+                                .signUpResendOtpVerifiedRx(
+                                  email: widget.email,
+                                  otp: _otpController.text.trim().toString(),
+                                )
+                                .waitingForSucess()
+                                .then((success) {
+                                  if (success) {
+                                    ToastUtil.showLongToast(
+                                      "A new OTP has been sent to your email.",
+                                    );
+                                  }
+                                });
                           },
                         text: " Resend Code",
-                        style:
-                            TextFontStyle.headline14w600c141414Poppins.copyWith(
-                          color: AppColors.c02A5E8,
-                        ),
-                      )
+                        style: TextFontStyle.headline14w600c141414Poppins
+                            .copyWith(color: AppColors.c02A5E8),
+                      ),
                     ],
                   ),
                 ),
               ),
-              UIHelper.verticalSpace(20.h)
+              UIHelper.verticalSpace(20.h),
             ],
           ),
         ),

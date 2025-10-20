@@ -1,3 +1,5 @@
+import 'package:door_manage_app/helpers/all_routes.dart';
+import 'package:door_manage_app/helpers/loading_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -9,6 +11,7 @@ import '../../../../gen/assets.gen.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/ui_helpers.dart';
+import '../../../../networks/api_access.dart';
 
 
 class ForgetPasswordScreen extends StatefulWidget {
@@ -86,19 +89,19 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 CustomButton(
                   onTap: () {
                     if (_formKey.currentState!.validate()) {
-                    /*   forgetPassRx
-                          .forgetPass(email: _emailController.text.trim())
+                      forgetPasswordRx
+                          .forgetPasswordRx(email: _emailController.text.trim())
                           .waitingForSucess()
                           .then((success) {
                         if (success) {
                           NavigationService.navigateToWithArgs(
-                            Routes.otpverifyScreen,
+                            Routes.forgetPasswordOtpVerifyScreen,
                             {
-                              "email": _emailController.text,
+                              "email": _emailController.text.trim().toString(),
                             },
                           );
                         }
-                      }); */
+                      }); 
                     }
                   },
                   btnName: "Continue",

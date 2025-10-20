@@ -53,7 +53,7 @@ class _CongratulationScreenState extends State<CongratulationScreen> {
             CustomButton(
               onTap: () {
                 NavigationService.navigateToReplacementUntil(
-                    Routes.navigationBarScreen);
+                    Routes.signInScreen);
               },
               btnName: "Go to Home",
               textStaus: false,

@@ -1,7 +1,18 @@
 import 'package:door_manage_app/features/auth/sign_in/data/model/sign_in_response_mode.dart';
 import 'package:rxdart/rxdart.dart';
 
+import '../features/auth/forget_password/data/model/forget_password_response_model.dart';
+import '../features/auth/forget_password/data/rx_forget_pass/rx.dart';
+import '../features/auth/forget_password_otp_verify/data/model/forget_otp_response_model.dart';
+import '../features/auth/forget_password_otp_verify/data/rx_post_forget_otp_verified/rx.dart';
+import '../features/auth/otp_verify/data/model/signup_otp_verified_response_mode.dart';
+import '../features/auth/otp_verify/data/rx_post_otp_verified/rx.dart';
+import '../features/auth/otp_verify/data/rx_post_resend_otp_verified/rx.dart';
+import '../features/auth/reset_password/data/model/reset_password_response_model.dart';
+import '../features/auth/reset_password/data/rx_post_reset_password/rx.dart';
 import '../features/auth/sign_in/data/rx_post_signin/rx.dart';
+import '../features/auth/sign_up/data/model/sign_up_response_mode.dart';
+import '../features/auth/sign_up/data/rx_post_signup/rx.dart';
 import '../features/edit_profile/data/edit_profile/rx.dart';
 import '../features/home/data/rx_get_recent/rx.dart';
 import '../features/home/model/measurement_response.dart';
@@ -30,7 +41,43 @@ SignInRx signInRx = SignInRx(
   dataFetcher: BehaviorSubject<SignInResponseModel>(),
 );
 
+SignUpRx signupRx = SignUpRx(
+  empty: SignupResponseModel(),
+  dataFetcher: BehaviorSubject<SignupResponseModel>(),
+);
 
+SignUpOtpVerifiedRx signUpOtpVerifiedRx = SignUpOtpVerifiedRx(
+  empty: SignupOtpVerifiedResponseModel(),
+  dataFetcher: BehaviorSubject<SignupOtpVerifiedResponseModel>(),
+);
+
+SignUpResendOtpVerifiedRx signUpResendOtpVerifiedRx= SignUpResendOtpVerifiedRx(
+  empty: SignupOtpVerifiedResponseModel(),
+  dataFetcher: BehaviorSubject<SignupOtpVerifiedResponseModel>(),
+);
+
+
+ ResetPasswordRx  resetPasswordRx=  ResetPasswordRx(
+  empty: ResetPasswordResponseModel(),
+  dataFetcher: BehaviorSubject<ResetPasswordResponseModel>(),
+);
+
+
+ForgetPasswordRx  forgetPasswordRx=  ForgetPasswordRx(
+  empty: ForgetPasswordResponseModel(),
+  dataFetcher: BehaviorSubject<ForgetPasswordResponseModel>(),
+);
+
+ForgetOtpRx  forgetOtpRx=  ForgetOtpRx(
+  empty:  ForgetOtpResponseModel(),
+  dataFetcher: BehaviorSubject< ForgetOtpResponseModel>(),
+);
+
+
+
+
+
+///////////////
 
 
 
