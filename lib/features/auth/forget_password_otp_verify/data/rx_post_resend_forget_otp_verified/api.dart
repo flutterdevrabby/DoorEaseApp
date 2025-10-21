@@ -1,34 +1,32 @@
-// import 'dart:convert';
-// import 'package:dio/dio.dart';
-// import '../../../../../networks/dio/dio.dart';
-// import '../../../../../networks/endpoints.dart';
-// import '../../../../../networks/exception_handler/data_source.dart';
-// import '../model/forget_otp_response_model.dart';
+import 'dart:convert';
+import 'package:dio/dio.dart';
+import '../../../../../networks/dio/dio.dart';
+import '../../../../../networks/endpoints.dart';
+import '../../../../../networks/exception_handler/data_source.dart';
+import '../model/forget_resend_otp_response_model.dart';
 
-// final class SignUpResendOtpVerifiedApi {
-//   static final SignUpResendOtpVerifiedApi _singleton =
-//       SignUpResendOtpVerifiedApi._internal();
-//   SignUpResendOtpVerifiedApi._internal();
-//   static SignUpResendOtpVerifiedApi get instance => _singleton;
+final class ForgetResendOtpApi {
+  static final ForgetResendOtpApi _singleton = ForgetResendOtpApi._internal();
+  ForgetResendOtpApi._internal();
+  static ForgetResendOtpApi get instance => _singleton;
 
-//   Future<SignupOtpVerifiedResponseModel> signUpOtpVerifiedApi({
-//     required String email,
-//     required String otp,
-//   }) async {
-//     try {
-//       Map data = {"email": email, "otp": otp};
-//       Response response = await postHttp(EndPoints.signUpResendOtpverify(), data);
-//       if (response.statusCode == 200 || response.statusCode == 201) {
-//         SignupOtpVerifiedResponseModel data =
-//             SignupOtpVerifiedResponseModel.fromRawJson(
-//               json.encode(response.data),
-//             );
-//         return data;
-//       } else {
-//         throw DataSource.DEFAULT.getFailure();
-//       }
-//     } catch (e) {
-//       rethrow;
-//     }
-//   }
-// }
+  Future<ForgetResendOtpResponseModel> forgetResendOtpApi({
+    required String email,
+  }) async {
+    try {
+      Map data = {"email": email};
+      Response response = await postHttp(EndPoints.forgetResendOtp(), data);
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        ForgetResendOtpResponseModel data =
+            ForgetResendOtpResponseModel.fromRawJson(
+              json.encode(response.data),
+            );
+        return data;
+      } else {
+        throw DataSource.DEFAULT.getFailure();
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+}

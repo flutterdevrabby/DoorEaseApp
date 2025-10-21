@@ -78,7 +78,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   hintText: "Email",
                   validator: emailValidation,
                   textInputAction: TextInputAction.next,
-                  //  prefixIcon: Assets.icons.email.path,
+                  prefixIcon: Assets.icons.emailIcon
                 ),
                 UIHelper.verticalSpace(16.h),
                 // Password Filed

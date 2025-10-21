@@ -2,11 +2,13 @@ import 'package:door_manage_app/helpers/all_routes.dart';
 import 'package:door_manage_app/helpers/loading_helper.dart';
 import 'package:door_manage_app/helpers/navigation_service.dart';
 import 'package:door_manage_app/helpers/toast.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:pinput/pinput.dart';
+import 'package:provider/provider.dart';
+import 'package:timer_button/timer_button.dart';
 
 import '../../../../common_widget/custom_button.dart';
 import '../../../../constants/text_font_style.dart';
@@ -14,6 +16,8 @@ import '../../../../gen/assets.gen.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/ui_helpers.dart';
 import '../../../../networks/api_access.dart';
+import '../../../../provider/otp_provider.dart';
+import '../../widget/pinput_theme.dart';
 
 class OtpVerifyScreen extends StatefulWidget {
   final String email;
@@ -38,10 +42,10 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
-        child: Form(
-          key: _formKey,
-          child: Column(
+        child:
+           Column(
             children: [
               UIHelper.verticalSpace(28.h),
               Align(alignment: Alignment.topLeft, child: BackButton()),
@@ -65,83 +69,64 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 ),
               ),
               UIHelper.verticalSpace(30.h),
-              Pinput(
-                controller: _otpController,
-                // You can pass your own SmsRetriever implementation based on any package
-                // in this example we are using the SmartAuth
-                //  smsRetriever: smsRetriever,
-                // controller: pinController,
-                //  focusNode: focusNode,
-                // defaultPinTheme: defaultPinTheme,
-                separatorBuilder: (index) => SizedBox(width: 10.w),
-                // validator: (value) {
-                //   return value == '2222' ? null : 'Pin is incorrect';
-                // },
-                mainAxisAlignment: MainAxisAlignment.center,
-                hapticFeedbackType: HapticFeedbackType.lightImpact,
-                onCompleted: (pin) {
-                  debugPrint('onCompleted: $pin');
-                },
-                onChanged: (value) {
-                  debugPrint('onChanged: $value');
-                },
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return "Enter your 4 digit otp code";
-                  }
-                  return null;
-                },
-                cursor: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(bottom: 9),
-                      width: 30,
-                      height: 1,
-                      color: Colors.transparent,
+
+              /// Pinput Form Field
+              Consumer<OtpProvider>(
+                builder: (context, provider, child) {
+                  return Align(
+                    alignment: Alignment.center,
+                    child: Form(
+                      key: _formKey,
+                      child: Pinput(
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(4),
+                        ],
+                        forceErrorState: provider.isOtpInvalid,
+                        isCursorAnimationEnabled: true,
+                        keyboardType: TextInputType.number,
+                        pinAnimationType: PinAnimationType.slide,
+                        cursor: Container(
+                          width: 2.w,
+                          height: 20.h,
+                          color: Colors.red,
+                        ),
+                        animationCurve: Curves.fastEaseInToSlowEaseOut,
+                        textInputAction: TextInputAction.done,
+                        length: 4,
+                        defaultPinTheme: PinputThemeWidget.defaultTheme(
+                          context,
+                        ),
+                        focusedPinTheme: PinputThemeWidget.focusedTheme(
+                          context,
+                        ),
+                        submittedPinTheme: provider.isOtpInvalid
+                            ? PinputThemeWidget.errorTheme(context)
+                            : PinputThemeWidget.submittedTheme(context),
+                        errorPinTheme: PinputThemeWidget.errorTheme(context),
+                        pinputAutovalidateMode: PinputAutovalidateMode.onSubmit,
+                        showCursor: true,
+                        onChanged: (pin) {
+                          provider.validateOtp(pin);
+                        },
+                        onCompleted: (pin) {
+                          provider.updateOtp(pin);
+                        },
+                        validator: (pin) {
+                          if (pin == null || pin.isEmpty) {
+                            provider.setOtpInvalid(true);
+                            return 'Please enter the OTP';
+                          } else if (pin.length != 4) {
+                            provider.setOtpInvalid(true);
+                            return 'The OTP must be 4 digits.';
+                          }
+                          provider.setOtpInvalid(false);
+                          return null;
+                        },
+                      ),
                     ),
-                  ],
-                ),
-                defaultPinTheme: PinTheme(
-                  width: 62.w,
-                  height: 59.h,
-                  textStyle: TextStyle(fontSize: 24, color: AppColors.c00121A),
-                  decoration: BoxDecoration(
-                    color: AppColors.cFFFFFF,
-                    borderRadius: BorderRadius.circular(15.r),
-                    border: Border.all(color: AppColors.cDDDDDD, width: 2),
-                  ),
-                ),
-                focusedPinTheme: PinTheme(
-                  width: 62.w,
-                  height: 59.h,
-                  textStyle: TextStyle(fontSize: 24, color: AppColors.c00121A),
-                  decoration: BoxDecoration(
-                    color: Colors.transparent,
-                    borderRadius: BorderRadius.circular(15.r),
-                    border: Border.all(color: AppColors.c02537B, width: 2),
-                  ),
-                ),
-                submittedPinTheme: PinTheme(
-                  width: 62.w,
-                  height: 59.h,
-                  textStyle: TextStyle(fontSize: 24, color: AppColors.c00121A),
-                  decoration: BoxDecoration(
-                    color: Colors.transparent,
-                    borderRadius: BorderRadius.circular(15.r),
-                    border: Border.all(color: AppColors.c02537B, width: 2),
-                  ),
-                ),
-                errorPinTheme: PinTheme(
-                  width: 62.w,
-                  height: 59.h,
-                  textStyle: TextStyle(fontSize: 24, color: Colors.red),
-                  decoration: BoxDecoration(
-                    color: Colors.red[100],
-                    borderRadius: BorderRadius.circular(15.r),
-                    border: Border.all(color: Colors.red, width: 2),
-                  ),
-                ),
+                  );
+                },
               ),
               UIHelper.verticalSpace(40.h),
               CustomButton(
@@ -166,44 +151,50 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 textStaus: false,
               ),
               UIHelper.verticalSpace(173.h),
-              Center(
-                child: RichText(
-                  textAlign: TextAlign.center,
-                  text: TextSpan(
-                    text: "Don’t have a code?",
-                    style: TextFontStyle.headline14w600c141414Poppins.copyWith(
-                      color: AppColors.c141414,
+
+              TimerButton.builder(
+                builder: (context, timeLeft) {
+                  return RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      text: timeLeft == 0 ? "Didn't receive a code? " : "",
+                      style: TextFontStyle.headline14w600c141414Poppins
+                          .copyWith(color: AppColors.c141414),
+                      children: [
+                        TextSpan(
+                          text: timeLeft == 0
+                              ? "Resend"
+                              : "Send Code again in ${timeLeft}s",
+
+                          style: TextFontStyle.headline14w600c141414Poppins
+                              .copyWith(color: AppColors.c02A5E8),
+                        ),
+                      ],
                     ),
-                    children: [
-                      TextSpan(
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () {
-                            signUpResendOtpVerifiedRx
-                                .signUpResendOtpVerifiedRx(
-                                  email: widget.email,
-                                  otp: _otpController.text.trim().toString(),
-                                )
-                                .waitingForSucess()
-                                .then((success) {
-                                  if (success) {
-                                    ToastUtil.showLongToast(
-                                      "A new OTP has been sent to your email.",
-                                    );
-                                  }
-                                });
-                          },
-                        text: " Resend Code",
-                        style: TextFontStyle.headline14w600c141414Poppins
-                            .copyWith(color: AppColors.c02A5E8),
-                      ),
-                    ],
-                  ),
-                ),
+                  );
+                },
+                onPressed: () {
+                  signUpResendOtpVerifiedRx
+                      .signUpResendOtpVerifiedRx(
+                        email: widget.email,
+                        otp: _otpController.text.trim().toString(),
+                      )
+                      .waitingForSucess()
+                      .then((success) {
+                        if (success) {
+                          ToastUtil.showLongToast(
+                            "A new OTP has been sent to your email.",
+                          );
+                        }
+                      });
+                },
+                timeOutInSeconds: 120,
               ),
+
               UIHelper.verticalSpace(20.h),
             ],
           ),
-        ),
+        
       ),
     );
   }

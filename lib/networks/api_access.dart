@@ -4,7 +4,9 @@ import 'package:rxdart/rxdart.dart';
 import '../features/auth/forget_password/data/model/forget_password_response_model.dart';
 import '../features/auth/forget_password/data/rx_forget_pass/rx.dart';
 import '../features/auth/forget_password_otp_verify/data/model/forget_otp_response_model.dart';
+import '../features/auth/forget_password_otp_verify/data/model/forget_resend_otp_response_model.dart';
 import '../features/auth/forget_password_otp_verify/data/rx_post_forget_otp_verified/rx.dart';
+import '../features/auth/forget_password_otp_verify/data/rx_post_resend_forget_otp_verified/rx.dart';
 import '../features/auth/otp_verify/data/model/signup_otp_verified_response_mode.dart';
 import '../features/auth/otp_verify/data/rx_post_otp_verified/rx.dart';
 import '../features/auth/otp_verify/data/rx_post_resend_otp_verified/rx.dart';
@@ -71,6 +73,12 @@ ForgetPasswordRx  forgetPasswordRx=  ForgetPasswordRx(
 ForgetOtpRx  forgetOtpRx=  ForgetOtpRx(
   empty:  ForgetOtpResponseModel(),
   dataFetcher: BehaviorSubject< ForgetOtpResponseModel>(),
+);
+
+
+ForgetResendOtpRx  forgetResendOtpRx=  ForgetResendOtpRx(
+  empty:  ForgetResendOtpResponseModel(),
+  dataFetcher: BehaviorSubject<ForgetResendOtpResponseModel>(),
 );
 
 

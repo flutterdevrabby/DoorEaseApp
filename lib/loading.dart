@@ -8,7 +8,6 @@ import 'features/onboarding/presentation/onboarding_screen.dart';
 import 'helpers/di.dart';
 import 'helpers/helpers_method.dart';
 import 'navigation_screen.dart';
-import 'networks/api_access.dart';
 import 'networks/dio/dio.dart';
 import 'splash_screen.dart';
 

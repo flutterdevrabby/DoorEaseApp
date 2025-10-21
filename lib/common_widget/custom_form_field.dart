@@ -3,10 +3,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../constants/text_font_style.dart';
 import '../gen/colors.gen.dart';
-
 
 final class CustomFormField extends StatelessWidget {
   final String? hintText;
@@ -19,7 +19,7 @@ final class CustomFormField extends StatelessWidget {
   final String? Function(String?)? validator;
   final bool? validation;
   final Widget? suffixIcon;
-  final Widget? prefixIcon;
+  final String? prefixIcon;
   final bool isObsecure;
   final bool isPass;
   final FocusNode? focusNode;
@@ -99,11 +99,21 @@ final class CustomFormField extends StatelessWidget {
           prefixIcon: prefixIcon != null
               ? Padding(
                   padding: EdgeInsets.all(12.sp),
-                  child: prefixIcon,
+                  child: SvgPicture.asset(
+                    prefixIcon!,
+                    width: 20.w,
+                    height: 20.h,
+                    fit: BoxFit.contain,
+                    colorFilter: ColorFilter.mode(
+                      Color.fromARGB(255, 134, 130, 130),
+                      BlendMode.srcIn,
+                    ),
+                  ),
                 )
               : null,
           hintText: hintText,
-          hintStyle: labelStyle ??
+          hintStyle:
+              labelStyle ??
               TextFontStyle.headline14w400c414042Poppins.copyWith(
                 color: AppColors.cA5A5A5,
                 fontSize: hintFontSize ?? 14.sp,
@@ -116,8 +126,9 @@ final class CustomFormField extends StatelessWidget {
           ),
           focusedErrorBorder: _borderStyle(AppColors.cD90000),
           focusedBorder: _borderStyle(AppColors.c02537B, width: 1.5.w),
-          disabledBorder:
-              _borderStyle(disableColor ?? AppColors.cDDDDDD.withOpacity(0.19)),
+          disabledBorder: _borderStyle(
+            disableColor ?? AppColors.cDDDDDD.withOpacity(0.19),
+          ),
           errorBorder: _borderStyle(Colors.red),
           enabledBorder: _borderStyle(AppColors.cDDDDDD, width: 1.3.w),
           // focusedErrorBorder: OutlineInputBorder(
@@ -156,9 +167,11 @@ final class CustomFormField extends StatelessWidget {
           //   ),
           // ),
         ),
-        style: style ??
-            TextFontStyle.headline14w500c61BBFFPoppins
-                .copyWith(color: AppColors.c02537B),
+        style:
+            style ??
+            TextFontStyle.headline14w500c61BBFFPoppins.copyWith(
+              color: AppColors.c02537B,
+            ),
         keyboardType: inputType,
       ),
     );
@@ -169,10 +182,7 @@ final class CustomFormField extends StatelessWidget {
       borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
       borderSide: noBorder == true
           ? BorderSide.none
-          : BorderSide(
-              color: color,
-              width: width,
-            ),
+          : BorderSide(color: color, width: width),
     );
   }
 }

@@ -3,15 +3,18 @@ import 'package:door_manage_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 import '../../../../common_widget/custom_button.dart';
-import '../../../../common_widget/custom_form_field.dart';
+import '../../../../common_widget/custom_field.dart';
 import '../../../../constants/text_font_style.dart';
+import '../../../../constants/validation.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/toast.dart';
 import '../../../../helpers/ui_helpers.dart';
+import '../../../../provider/reset_password_provider.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final String email;
@@ -77,39 +80,68 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 ),
               ),
               UIHelper.verticalSpace(30.h),
-              CustomFormField(
-                controller: _newPasswordController,
-                inputType: TextInputType.text,
-                hintText: "New Password",
-                textInputAction: TextInputAction.next,
-                isPass: true,
-                isObsecure: true,
-                validator: (value) {
-                  if (value!.isEmpty) {
-                    return "Type your password";
-                  } else if (value.length < 8) {
-                    return "Minimum password length is 8";
-                  }
-                  return null;
+
+              // Password
+              Consumer<ResetPasswordProvider>(
+                builder: (context, provider, child) {
+                  return CustomTextField(
+                    obscureText: !provider.passwordVisible,
+                    keyboardType: TextInputType.visiblePassword,
+                    prefixIcon: Assets.icons.lock2.path,
+                    suffixIcon: IconButton(
+                      onPressed: provider.togglePasswordVisibility,
+                      icon: SvgPicture.asset(
+                        provider.passwordVisible
+                            ? Assets.icons.eyeOn
+                            : Assets.icons.eyeOff,
+                        width: 20.w,
+                        height: 20.h,
+                        fit: BoxFit.none,
+                        colorFilter: const ColorFilter.mode(
+                          Colors.black45,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                    controller: _newPasswordController,
+                    hintText: "Password",
+                    validator: passwordValidation,
+                  );
                 },
               ),
               UIHelper.verticalSpace(16.h),
-              CustomFormField(
-                controller: _confirmPasswordController,
-                inputType: TextInputType.text,
-                hintText: "Confirm Password",
-                textInputAction: TextInputAction.done,
-                isPass: true,
-                isObsecure: true,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Type your confirm password';
-                  } else if (value != _newPasswordController.text) {
-                    return 'Passwords do not match';
-                  }
-                  return null;
+
+              // Confirm Password
+              Consumer<ResetPasswordProvider>(
+                builder: (context, provider, child) {
+                  return CustomTextField(
+                    obscureText: !provider.confirmPasswordVisible,
+                    controller: _confirmPasswordController,
+                    hintText: "Confirm Password",
+                    validator: (value) => confirmPasswordValidation(
+                      value,
+                      _newPasswordController.text,
+                    ),
+                    prefixIcon: Assets.icons.lock2.path,
+                    suffixIcon: IconButton(
+                      onPressed: provider.toggleConfirmPasswordVisibility,
+                      icon: SvgPicture.asset(
+                        provider.confirmPasswordVisible
+                            ? Assets.icons.eyeOn
+                            : Assets.icons.eyeOff,
+                        width: 20.w,
+                        height: 20.h,
+                        fit: BoxFit.none,
+                        colorFilter: const ColorFilter.mode(
+                          Colors.black45,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                  );
                 },
               ),
+
               UIHelper.verticalSpace(40.h),
               CustomButton(
                 onTap: () {
